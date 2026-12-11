@@ -1,0 +1,89 @@
+# ReasonLab AI – Single Configuration File for GRPO Training on Google Colab T4
+# Reference: https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen2.5_%283B%29-GRPO.ipynb
+
+run_mode: smoke_test  # Switch to "full" for full Colab T4 training run
+seed: 3407
+
+model:
+  model_name: unsloth/Qwen2.5-3B-Instruct
+  max_seq_length: 1024
+  load_in_4bit: true
+  fast_inference: true
+  gpu_memory_utilization: 0.6
+
+lora:
+  r: 64
+  lora_alpha: 64
+  lora_dropout: 0
+  bias: none
+  use_gradient_checkpointing: unsloth
+  random_state: 3407
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+dataset:
+  name: openai/gsm8k
+  config: main
+  train_split: train
+  test_split: test
+  deduplicate_leakage: true
+
+rewards:
+  weights:
+    correctness: 1.0
+    format: 1.0
+    reasoning_structure: 1.0
+    numeric_answer: 1.0
+
+profiles:
+  smoke_test:
+    max_train_samples: 64
+    n_eval_samples: 10
+    max_steps: 15
+    save_steps: 15
+    logging_steps: 1
+    num_generations: 4
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 4
+    max_prompt_length: 256
+    max_completion_length: 512
+    learning_rate: 5.0e-6
+    adam_beta1: 0.9
+    adam_beta2: 0.99
+    weight_decay: 0.1
+    warmup_ratio: 0.1
+    lr_scheduler_type: cosine
+    optim: paged_adamw_8bit
+    max_grad_norm: 0.1
+    use_vllm: true
+
+  full:
+    max_train_samples: null
+    n_eval_samples: 50
+    max_steps: 250
+    save_steps: 125
+    logging_steps: 1
+    num_generations: 4
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 4
+    max_prompt_length: 256
+    max_completion_length: 512
+    learning_rate: 5.0e-6
+    adam_beta1: 0.9
+    adam_beta2: 0.99
+    weight_decay: 0.1
+    warmup_ratio: 0.1
+    lr_scheduler_type: cosine
+    optim: paged_adamw_8bit
+    max_grad_norm: 0.1
+    use_vllm: true
+
+paths:
+  output_dir: training/outputs/qwen25_3b_grpo
+  artifacts_dir: artifacts

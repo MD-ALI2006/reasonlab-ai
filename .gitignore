@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Training outputs & large model checkpoints
+training/outputs/*
+!training/outputs/.gitkeep
+training/datasets/*
+!training/datasets/.gitkeep
+training/evaluation/*
+!training/evaluation/.gitkeep
+artifacts/lora_adapter/
+artifacts/*.db
+*.safetensors
+*.bin
+*.pt
+*.zip
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db

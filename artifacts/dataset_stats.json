@@ -1,0 +1,15 @@
+{
+  "dataset_name": "openai/gsm8k",
+  "dataset_config": "main",
+  "seed": 3407,
+  "raw_train_count": 7473,
+  "raw_test_count": 1319,
+  "train_dropped_invalid": 0,
+  "test_dropped_invalid": 0,
+  "leakage_overlap_detected": 0,
+  "leakage_removed": false,
+  "final_train_count": 7473,
+  "final_eval_count": 50,
+  "avg_train_question_chars": 233.9,
+  "avg_test_question_chars": 230.34
+}
