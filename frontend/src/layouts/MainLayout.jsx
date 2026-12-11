@@ -14,7 +14,7 @@ const PAGE_META = {
   },
   '/training-studio': {
     title: 'Training Studio',
-    subtitle: 'Google Colab Tesla T4 setup, Unsloth Qwen2.5-3B config, and artifact import',
+    subtitle: 'Free Tesla T4 (Kaggle / Colab) setup, Unsloth Qwen2.5-3B config, and artifact import',
   },
   '/playground': {
     title: 'Reasoning Playground',

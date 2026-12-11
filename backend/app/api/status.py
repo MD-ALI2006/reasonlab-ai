@@ -18,7 +18,7 @@ async def read_system_status():
         "primary_model": "unsloth/Qwen2.5-3B-Instruct",
         "algorithm": "Group Relative Policy Optimization (GRPO)",
         "dataset": "openai/gsm8k (main)",
-        "training_environment": "Google Colab Tesla T4 GPU",
+        "training_environment": "Kaggle Tesla T4 GPU (free tier; Colab notebook also provided)",
         "artifacts": get_artifact_status(),
         "inference": get_inference_status(),
         "system_prompt": SYSTEM_PROMPT,

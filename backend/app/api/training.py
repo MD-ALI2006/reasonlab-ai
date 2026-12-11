@@ -23,7 +23,7 @@ async def read_training_status():
     art_status = get_artifact_status()
     return {
         "training_completed": art_status["training_completed"],
-        "training_environment": "Google Colab Tesla T4 GPU",
+        "training_environment": "Kaggle Tesla T4 GPU (free tier; Colab notebook also provided)",
         "artifacts": art_status,
     }
 

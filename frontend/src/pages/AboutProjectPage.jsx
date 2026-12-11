@@ -29,13 +29,13 @@ export default function AboutProjectPage() {
   const techStack = [
     ['Primary Model', 'unsloth/Qwen2.5-3B-Instruct (4-bit QLoRA)'],
     ['RL Framework', 'Hugging Face TRL (GRPOTrainer, trl==0.22.2) + Unsloth + vLLM (0.11.2)'],
-    ['Training Hardware', 'Google Colab Tesla T4 GPU (15 GB VRAM)'],
+    ['Training Hardware', 'Free Tesla T4 GPU on Kaggle (15 GB VRAM); Colab notebook also included'],
     ['Backend API', 'FastAPI + Pydantic v2 + SQLite (reasonlab.db)'],
     ['Frontend Dashboard', 'React + React Router + Plain CSS + Recharts + Lucide'],
   ];
 
   const integrityRules = [
-    'All training runs occur in Google Colab Tesla T4; never simulated locally.',
+    'All training runs occur on a free cloud Tesla T4 (Kaggle or Colab); never simulated locally.',
     '<think> blocks are explicitly generated user-visible mathematical explanations, not claims of accessing private model thoughts.',
     'If real Colab artifacts or live inference are absent, the UI displays honest empty states and HTTP 503 status.',
     'Illustrative Schema Preview mode is strictly isolated behind an amber ILLUSTRATIVE EXAMPLE ONLY banner.',

@@ -81,7 +81,7 @@ export default function DashboardPage({ dataState, notify }) {
             <p style={{ margin: '6px 0 0', fontSize: '0.84rem', color: '#475569' }}>
               Fine-tuning <code className="inline-code">unsloth/Qwen2.5-3B-Instruct</code> on{' '}
               <code className="inline-code">openai/gsm8k</code> using deterministic rule-based rewards on a free
-              Google Colab Tesla T4 GPU.
+              Kaggle Tesla T4 GPU (Colab-compatible notebook included).
             </p>
           </div>
           <div className="pale-box" style={{ minWidth: 260, fontSize: '0.78rem' }}>
@@ -140,7 +140,7 @@ export default function DashboardPage({ dataState, notify }) {
           title="Total Training Steps"
           value={totalSteps !== null ? `${totalSteps} steps` : null}
           available={totalSteps !== null && hasDisplayData}
-          subtitle={trainingLogs?.manifest?.gpu_name || 'Target: Google Colab Tesla T4'}
+          subtitle={trainingLogs?.manifest?.gpu_name || 'Target: free Tesla T4 (Kaggle / Colab)'}
           icon={totalSteps !== null ? TrendingUp : Cpu}
         />
       </div>

@@ -48,6 +48,24 @@ export default function RewardCharts({ trainingLogs, showDetailed = true }) {
     numeric: s.reward_components?.numeric_answer_reward_func ?? null,
   }));
 
+  // 10-step trailing moving averages make the noisy per-step GRPO signal readable.
+  const MA_WINDOW = 10;
+  const movingAverage = (key, i) => {
+    const vals = chartData
+      .slice(Math.max(0, i - MA_WINDOW + 1), i + 1)
+      .map((d) => d[key])
+      .filter((v) => typeof v === 'number' && Number.isFinite(v));
+    return vals.length ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(4)) : null;
+  };
+  chartData.forEach((d, i) => {
+    d.reward_ma = movingAverage('reward_mean', i);
+    d.correctness_ma = movingAverage('correctness', i);
+    d.format_ma = movingAverage('format', i);
+    d.reasoning_ma = movingAverage('reasoning', i);
+    d.numeric_ma = movingAverage('numeric', i);
+  });
+  const rewardDomain = [(dataMin) => Math.min(0, Math.floor(dataMin)), 4.5];
+
   const tooltipStyle = {
     borderRadius: 12,
     border: '1px solid #dce5e0',
@@ -60,7 +78,7 @@ export default function RewardCharts({ trainingLogs, showDetailed = true }) {
       <div className="grid-2">
         <Card
           title="Total Reward vs. Training Steps"
-          subtitle="Mean group reward across all deterministic rules (range -2.5 to +4.5)"
+          subtitle="Mean group reward per step and 10-step moving average (max +4.5)"
         >
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer width="100%" height="100%">
@@ -77,24 +95,26 @@ export default function RewardCharts({ trainingLogs, showDetailed = true }) {
                   tick={{ fontSize: 11, fill: '#64748b' }}
                   label={{ value: 'Global Step', position: 'insideBottom', offset: -8, fontSize: 11, fill: '#64748b' }}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748b' }} domain={rewardDomain} allowDecimals />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend verticalAlign="top" height={32} wrapperStyle={{ fontSize: 12 }} />
                 <Area
                   type="monotone"
                   dataKey="reward_mean"
-                  name="Mean Total Reward"
-                  stroke="#059669"
-                  strokeWidth={2.5}
+                  name="Per-step reward"
+                  stroke="#6ee7b7"
+                  strokeWidth={1}
                   fill="url(#emeraldRewardFill)"
+                  isAnimationActive={false}
                 />
-                <Line
+                <Area
                   type="monotone"
-                  dataKey="reward_std"
-                  name="Group Std Dev"
-                  stroke="#34d399"
-                  strokeWidth={1.8}
-                  dot={false}
+                  dataKey="reward_ma"
+                  name="10-step moving average"
+                  stroke="#047857"
+                  strokeWidth={3}
+                  fill="none"
+                  isAnimationActive={false}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -103,7 +123,7 @@ export default function RewardCharts({ trainingLogs, showDetailed = true }) {
 
         <Card
           title="Correctness, Format & Reasoning Rewards"
-          subtitle="Independent deterministic component curves over training steps"
+          subtitle="Each reward component, 10-step moving average over training steps"
         >
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer width="100%" height="100%">
@@ -117,10 +137,10 @@ export default function RewardCharts({ trainingLogs, showDetailed = true }) {
                 <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend verticalAlign="top" height={32} wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="correctness" name="Correctness (+2.0)" stroke="#047857" strokeWidth={2.2} dot={false} />
-                <Line type="monotone" dataKey="format" name="Format (+1.0)" stroke="#10b981" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="reasoning" name="Reasoning (+1.0)" stroke="#0d9488" strokeWidth={1.8} dot={false} />
-                <Line type="monotone" dataKey="numeric" name="Numeric (+0.5)" stroke="#64748b" strokeWidth={1.6} strokeDasharray="4 4" dot={false} />
+                <Line type="monotone" dataKey="correctness_ma" name="Correctness (+2.0)" stroke="#047857" strokeWidth={2.4} dot={false} isAnimationActive={false} />
+                <Line type="monotone" dataKey="format_ma" name="Format (+1.0)" stroke="#10b981" strokeWidth={2.2} dot={false} isAnimationActive={false} />
+                <Line type="monotone" dataKey="reasoning_ma" name="Reasoning (+1.0)" stroke="#0d9488" strokeWidth={2} dot={false} isAnimationActive={false} />
+                <Line type="monotone" dataKey="numeric_ma" name="Numeric (+0.5)" stroke="#64748b" strokeWidth={1.8} strokeDasharray="4 4" dot={false} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

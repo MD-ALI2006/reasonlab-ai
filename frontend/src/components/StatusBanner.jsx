@@ -73,7 +73,7 @@ export default function StatusBanner({
         </div>
         <div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-            <span className="badge badge-emerald">Verified Real Colab Telemetry</span>
+            <span className="badge badge-emerald">Verified Real GPU Telemetry</span>
             {manifest?.run_id && (
               <span className="mono" style={{ fontSize: '0.76rem', color: '#64748b' }}>
                 {manifest.run_id}

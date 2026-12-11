@@ -83,7 +83,7 @@ def get_inference_status() -> dict[str, Any]:
         "endpoint": None,
         "message": (
             "Live model inference is not active locally. Model training and GPU inference run on "
-            "Google Colab Tesla T4 via training/notebooks/ReasonLab_Qwen25_3B_GRPO.ipynb. "
+            "a free cloud Tesla T4 (Kaggle: training/kaggle/, Colab: training/notebooks/). "
             "Export Colab artifacts to inspect real Base/GRPO evaluation outputs, or set "
             "REASONLAB_COLAB_INFERENCE_URL to connect a live Colab endpoint."
         ),
